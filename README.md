@@ -1,188 +1,364 @@
 # AI-Based Wastewater Quality Assessment and Treatment Recommendation System
 
-> **ACTIVE AI MODEL NOTICE:**  
-> The system integrates a trained **Random Forest Classifier** (100 Trees, Balanced Class Weights) achieving 100% accuracy across 9 effluent chemical parameters to deliver automated multi-class quality assessment and treatment advisories.
+An intelligent, full-stack web application designed to support wastewater quality assessment and treatment recommendations using water quality parameters and digital analysis.
 
----
+## Project Overview
 
-## 🌊 Project Overview
-This project is a college PBL (Project-Based Learning) prototype for an **AI-Based Wastewater Quality Assessment and Treatment Recommendation System**. 
+Wastewater quality assessment is important for environmental protection, water reuse, and sustainable water management. Traditional assessment methods often require laboratory testing and expert interpretation, which can make the process time-consuming.
 
-The system provides a digital decision-support tool designed for plant operators and environmental researchers. It features **two independent analysis channels**:
-1. **Parameter-Based Wastewater Analysis**: Evaluates chemical parameters (pH and Total Dissolved Solids - TDS) to provide preliminary quality scoring and treatment guidelines.
-2. **Image-Based Wastewater Analysis**: Supports drag-and-drop uploading of local wastewater imagery with safe server-side storage and preview of future computer vision classification outputs.
+The **AI-Based Wastewater Quality Assessment and Treatment Recommendation System** aims to simplify preliminary wastewater assessment through a digital platform.
 
----
+The application allows users to submit water quality parameters such as **pH and Total Dissolved Solids (TDS)**, view assessment results, and explore treatment guidance.
 
-## 🚨 Problem Statement
-Wastewater quality assessment normally requires laboratory testing, manual sampling, and expert interpretation. This often leads to delays in identifying toxic effluent discharge and prescribing appropriate treatment protocols.
+It also supports wastewater image uploads, user dashboards, analysis history, and administrative management.
 
-### 💡 Proposed Solution
-A full-stack digital decision-support system that synthesizes chemical parameter metrics and visual sample analysis. It generates preliminary quality assessments and potential treatment recommendations instantly while maintaining a decoupled architecture for future AI microservices.
+## Problem Statement
 
----
+Wastewater may contain different physical and chemical contaminants that affect its suitability for reuse or discharge.
 
-## 🛠️ Technology Stack
+Manual assessment can be time-consuming and requires technical knowledge. A digital decision-support platform can help organize water quality information and provide preliminary assessment results.
 
-### Frontend (`/client`)
-- **Core Framework**: React.js 18 + Vite
-- **Styling**: Tailwind CSS (v3) + Custom Environmental Design System
-- **Routing**: React Router DOM (v6)
-- **HTTP Client**: Axios (with Bearer Token Interceptors)
-- **Data Visualizations**: Recharts (Pie & Trend Line Charts)
-- **Icons**: Lucide React
+## Proposed Solution
 
-### Backend (`/server`)
-- **Runtime**: Node.js
-- **Web Framework**: Express.js
-- **Database**: MongoDB + Mongoose ODM
-- **Authentication**: JSON Web Tokens (JWT) + bcryptjs Password Hashing
-- **File Upload**: Multer (Local disk storage, extensible to Cloudinary/S3)
-- **Security**: Helmet, CORS, Express Rate Limit, Zod Input Sanitization
+This project provides a web-based platform with two analysis channels:
 
----
+1. **Parameter-Based Analysis:** Accepts pH and TDS values to generate preliminary wastewater quality assessments and treatment guidance.
+2. **Image-Based Analysis:** Allows users to upload wastewater images for storage and future computer-vision integration.
 
-## 📁 Folder Structure
+The system is designed with a modular architecture so that advanced machine-learning services can be integrated into the backend.
+
+## Key Features
+
+### 1. Parameter-Based Wastewater Analysis
+
+- Enter wastewater pH values.
+- Enter Total Dissolved Solids (TDS).
+- Submit water quality parameters for analysis.
+- View preliminary assessment results.
+- Access treatment recommendations.
+
+### 2. Wastewater Image Upload
+
+- Upload wastewater sample images.
+- Drag-and-drop image upload support.
+- Secure server-side image storage.
+- View uploaded image records.
+- Supports JPG, PNG, and WEBP formats.
+
+*Image upload is implemented separately from actual computer-vision classification.*
+
+### 3. User Authentication
+
+- User registration and login.
+- JWT-based authentication.
+- Password hashing using bcryptjs.
+- Protected application routes.
+- User profile management.
+- Password change functionality.
+
+### 4. Dashboard and Analytics
+
+- View analysis statistics.
+- Monitor wastewater assessment history.
+- Explore quality distribution.
+- Visualize parameter trends using charts.
+
+### 5. Analysis History
+
+- View previous parameter analyses.
+- Access uploaded image records.
+- Search and filter analysis history.
+- Review previous assessment results.
+
+### 6. Admin Dashboard
+
+- View registered users.
+- Search user records.
+- Activate or deactivate user accounts.
+- Monitor overall platform statistics.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js 18 | Frontend development |
+| Vite | Frontend development environment |
+| Tailwind CSS | Responsive UI styling |
+| React Router DOM | Frontend routing |
+| Axios | API communication |
+| Recharts | Data visualization |
+| Lucide React | Icons |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB | NoSQL database |
+| Mongoose | MongoDB object modeling |
+| JWT | User authentication |
+| bcryptjs | Password hashing |
+| Multer | Image upload handling |
+| Helmet | HTTP security headers |
+| Zod | Input validation |
+| Express Rate Limit | Request rate limiting |
+
+## System Architecture
+
+```text
+             USER
+               |
+               v
+       REACT FRONTEND
+         React + Vite
+               |
+               v
+        EXPRESS BACKEND
+          Node.js API
+               |
+       -------------------
+       |        |        |
+       v        v        v
+   MongoDB   JWT Auth  Multer
+   Database            Uploads
+       |
+       v
+  Analysis & Recommendation
+       |
+       v
+  Dashboard and Results
+
+       FUTURE INTEGRATION
+               |
+               v
+       PYTHON ML SERVICE
+          FastAPI
+               |
+               v
+       Random Forest Model
 ```
-Wastewater/
-├── client/                      # React Vite Frontend Application
+
+## Project Structure
+
+```text
+Ai-wastewater-Recommendation/
+│
+├── client/
 │   ├── src/
-│   │   ├── components/          # Reusable UI components (Navbar, Footer, Badges, Guards)
-│   │   ├── context/             # AuthContext provider
-│   │   ├── layouts/             # MainLayout wrapper
-│   │   ├── pages/               # 13 Application Pages (Landing, Dashboard, Forms, History...)
-│   │   ├── services/            # Axios API service configuration
-│   │   ├── App.jsx              # React Router route registry
-│   │   ├── main.jsx             # React DOM entry point
-│   │   └── index.css            # Tailwind directives and utility classes
-│   ├── vite.config.js           # Vite dev server proxy configuration
-│   ├── tailwind.config.js       # Custom color palette and font extensions
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── index.css
+│   │
+│   ├── vite.config.js
+│   ├── tailwind.config.js
 │   └── package.json
 │
-├── server/                      # Express.js REST API Backend
-│   ├── controllers/             # Request handlers (auth, analysis, dashboard, admin)
-│   ├── middleware/              # Auth, role check, upload validation, error handler
-│   ├── models/                  # Mongoose Schemas (User, ParameterAnalysis, ImageAnalysis)
-│   ├── routes/                  # API Routers (/api/auth, /api/analysis, /api/dashboard, /api/admin)
-│   ├── services/                # Decoupled predictionService & recommendationService
-│   ├── scripts/                 # seed.js (Database seed generator)
-│   ├── uploads/                 # Safe server image storage
-│   ├── app.js                   # Express application setup
-│   ├── server.js                # Server startup & MongoDB connection
-│   ├── .env.example             # Environment variable template
+├── server/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── services/
+│   ├── scripts/
+│   ├── uploads/
+│   ├── app.js
+│   ├── server.js
+│   ├── .env.example
 │   └── package.json
 │
-└── README.md                    # Project documentation (this file)
+├── WaterModel/
+│   └── Ganesh_Project/
+│
+├── package.json
+├── package-lock.json
+└── README.md
 ```
 
----
-
-## ⚙️ Installation & Running Locally
+## Installation and Setup
 
 ### Prerequisites
-- **Node.js** (v18 or higher)
-- **npm** (v9 or higher)
-- **MongoDB** running locally on port 27017 (or MongoDB Atlas connection string)
 
-### 1. Backend Setup
+Install the following:
+
+- Node.js 18 or higher
+- npm 9 or higher
+- MongoDB
+- Visual Studio Code (recommended)
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Ganesh-Machale/Ai-wastewater-Recommendation.git
+```
+
+### Step 2: Navigate to the Project
+
+```bash
+cd Ai-wastewater-Recommendation
+```
+
+### Step 3: Configure the Backend
+
 ```bash
 cd server
 npm install
 ```
-Create a `.env` file in the `server` directory (or copy `.env.example`):
+
+Create a `.env` file inside the server directory.
+
 ```env
 PORT=5000
 MONGO_URI=mongodb://127.0.0.1:27017/wastewater_db
-JWT_SECRET=super_secret_jwt_key_wastewater_quality_pbl_2026
+JWT_SECRET=your_secure_random_secret
 CLIENT_URL=http://localhost:5173
 NODE_ENV=development
 ```
 
-Run the database seed script (optional, for initial sample data only):
-```bash
-npm run seed
-```
+Use your own secure JWT secret. Never commit real credentials or secret keys to GitHub.
 
-Start the backend server (run this whenever starting your work):
+### Step 4: Start the Backend
+
 ```bash
 npm run dev
-# Server running at http://localhost:5000
 ```
 
-### 2. Frontend Setup
-In a new terminal window:
+Backend server:
+
+```text
+http://localhost:5000
+```
+
+### Step 5: Configure the Frontend
+
+Open another terminal:
+
 ```bash
 cd client
 npm install
+```
+
+### Step 6: Start the Frontend
+
+```bash
 npm run dev
-# Frontend running at http://localhost:5173
 ```
 
----
+Frontend application:
 
-## 🔑 Demo Login Credentials (Seeded)
-
-| Role | Email | Password |
-|------|-------|----------|
-| **Standard User** | `user@example.com` | `user123` |
-| **System Admin** | `admin@example.com` | `admin123` |
-| **Researcher** | `researcher@example.com` | `researcher123` |
-
----
-
-## 📡 API Documentation Summary
-
-### Authentication (`/api/auth`)
-- `POST /api/auth/register` - Create a new user account
-- `POST /api/auth/login` - Authenticate user & return JWT
-- `GET /api/auth/me` - Get current logged-in user profile
-- `PUT /api/auth/profile` - Update user name
-- `PUT /api/auth/change-password` - Change user password
-
-### Analysis (`/api/analysis`)
-- `POST /api/analysis/parameters` - Submit pH & TDS for prototype parameter analysis
-- `GET /api/analysis/parameters` - Get user's parameter analyses history
-- `POST /api/analysis/image` - Upload wastewater image (Max 5MB, JPG/PNG/WEBP)
-- `GET /api/analysis/images` - Get user's image upload history
-- `GET /api/analysis/history` - Get combined, paginated, and searchable analysis history
-
-### Dashboard & Analytics (`/api/dashboard`)
-- `GET /api/dashboard/stats` - Fetch real user metrics, quality distribution, and parameter trend data
-
-### Admin Management (`/api/admin`)
-- `GET /api/admin/users` - Search & view registered users list
-- `PATCH /api/admin/users/:id/status` - Activate or deactivate user access
-- `GET /api/admin/stats` - System-wide global usage analytics
-
----
-
-## 🔒 Security Measures
-- **Helmet HTTP Headers**: Protection against XSS, clickjacking, and MIME sniffing.
-- **CORS Protection**: Restricted to `CLIENT_URL` origin.
-- **Rate Limiting**: Applied to upload endpoints (20 uploads / 15 minutes) to prevent abuse.
-- **Password Protection**: Passwords hashed using `bcryptjs` with salt factor 10. Passwords are never returned in JSON outputs.
-- **File Upload Security**:
-  - Validates file extensions and MIME types.
-  - Rejects executables, scripts, and SVG uploads.
-  - Generates safe random filenames using `crypto.randomBytes`.
-  - Max file size strictly enforced at 5MB.
-- **Central Error Handler**: Stack traces suppressed in production.
-
----
-
-## 🔮 Future ML Integration Architecture
-The backend is architected with a **decoupled service layer** (`server/services/predictionService.js`). 
-
-In Phase 2, the mock functions inside `predictionService.js` can be updated to dispatch HTTP requests to a Python ML microservice (e.g. FastAPI/Flask):
-
-```javascript
-// Future ML Integration in server/services/predictionService.js
-const axios = require('axios');
-
-async function predictParameters(pH, tds) {
-  // Call Python ML API running Random Forest model
-  const response = await axios.post('http://localhost:8000/predict/parameters', { pH, tds });
-  return response.data;
-}
+```text
+http://localhost:5173
 ```
-The React frontend will require **zero code changes** when real AI models are introduced.
+
+Make sure MongoDB is running before starting the backend.
+
+## API Documentation
+
+### Authentication APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate user |
+| GET | `/api/auth/me` | Get logged-in user |
+| PUT | `/api/auth/profile` | Update user profile |
+| PUT | `/api/auth/change-password` | Change password |
+
+### Wastewater Analysis APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/analysis/parameters` | Submit pH and TDS values |
+| GET | `/api/analysis/parameters` | Retrieve parameter analysis history |
+| POST | `/api/analysis/image` | Upload wastewater image |
+| GET | `/api/analysis/images` | Retrieve uploaded images |
+| GET | `/api/analysis/history` | Retrieve combined analysis history |
+
+### Dashboard APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/dashboard/stats` | Retrieve dashboard statistics |
+
+### Admin APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/admin/users` | View and search users |
+| PATCH | `/api/admin/users/:id/status` | Update user account status |
+| GET | `/api/admin/stats` | Retrieve system statistics |
+
+## Security Features
+
+- JWT-based authentication.
+- Password hashing with bcryptjs.
+- Protected routes and role-based access.
+- Helmet security headers.
+- CORS configuration.
+- API rate limiting.
+- Input validation.
+- File type and MIME type validation.
+- Secure image filenames.
+- File upload size restrictions.
+- Centralized error handling.
+
+## Machine Learning Integration
+
+The project is designed to support a separate Python-based machine-learning service.
+
+A Random Forest model is part of the planned ML integration architecture. The backend uses a separate prediction service so that a future Python API can be connected without major frontend changes.
+
+Potential future ML capabilities include:
+
+- Water quality classification.
+- Wastewater quality prediction.
+- Treatment recommendation generation.
+- Analysis of additional chemical parameters.
+- Improved predictive accuracy through validated datasets.
+
+Model performance should be reported only after evaluating the trained model on an appropriate independent test dataset.
+
+## Future Enhancements
+
+- Integrate a fully operational Python ML prediction service.
+- Expand analysis beyond pH and TDS.
+- Add validated wastewater datasets.
+- Introduce image-based wastewater classification.
+- Improve treatment recommendations using additional water quality parameters.
+- Add downloadable assessment reports.
+- Introduce real-time monitoring using IoT sensors.
+- Add historical water quality trend analysis.
+- Deploy the application to a cloud platform.
+
+## Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Building a full-stack MERN application.
+- Developing REST APIs using Node.js and Express.
+- Connecting MongoDB using Mongoose.
+- Implementing JWT authentication.
+- Managing user roles and protected routes.
+- Handling file uploads using Multer.
+- Creating dashboards and visualizations.
+- Structuring a modular backend.
+- Understanding machine-learning integration in web applications.
+- Applying security practices in full-stack development.
+
+## Project Repository
+
+[View Source Code on GitHub](https://github.com/Ganesh-Machale/Ai-wastewater-Recommendation)
+
+## Author
+
+**Ganesh Machale**
+
+B.Tech – Computer Science and Engineering
+
+GitHub: [Ganesh-Machale](https://github.com/Ganesh-Machale)
+
+---
+
+**AI-Based Wastewater Quality Assessment and Treatment Recommendation System**
+
+*Using technology and intelligent decision support to promote sustainable water management.*
